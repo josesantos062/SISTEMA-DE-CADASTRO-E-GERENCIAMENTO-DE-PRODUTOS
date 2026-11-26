@@ -1,15 +1,13 @@
 from random import randint
-lista_produtos = []
-quantidade_total = 0
-valor_total = 0
+lista_carros = []
 
 def menu():
     print('''
-1 - Cadastrar produto
-2 - Listar produtos
-3 - Buscar produto
-4 - Atualizar produto
-5 - Remover produto
+1 - Cadastrar carro
+2 - Listar carros
+3 - Buscar carro
+4 - Atualizar carro
+5 - Remover dados de carro
 6 - Relatorio de estoque
 0 - Sair''')
     
@@ -19,127 +17,127 @@ def separacao_funcoes():
 
 
 
-def printar_informacoes_produtos(produto):
+def printar_informacoes_carros(carro):
     separacao_funcoes()
-    print(f'Codigo: {produto['codigo']}')
-    print(f'Nome: {produto['nome']}')
-    print(f'Categoria: {produto['categoria']}')
-    print(f'Quantidade: {produto['quantidade']}')
-    print(f'Valor {produto['valor']}')
+    print(f'Codigo: {carro['codigo']}')
+    print(f'Nome: {carro['nome']}')
+    print(f'marca: {carro['marca']}')
+    print(f'Quantidade: {carro['quantidade']}')
+    print(f'Valor {carro['valor']}')
     separacao_funcoes()
 
 
-def cadastrar_produto():
-    nome = input('Informe o nome do produto: ')
-    categoria = input('Informe o nome da categoria: ')
-    quantidade = int(input('Informe a quantidade do produto: '))
-    valor = float(input('Informe o valor do produto: '))
+def cadastrar_carro():
+    nome = input('Informe o nome do carro: ')
+    marca = input('Informe o nome da marca: ')
+    quantidade = int(input('Informe a quantidade de carros: '))
+    valor = int(input('Informe o valor do carro: '))
 
-    produto = {
+    carro = {
         'codigo': randint(1000, 9999),
         'nome': nome,
-        'categoria': categoria,
+        'marca': marca,
         'quantidade': quantidade,
         'valor': valor
     }
-    lista_produtos.append(produto)
+    lista_carros.append(carro)
 
-    print('\nProduto cadastrado!!')
+    print('\ncarro cadastrado!!')
 
 
-def listar_produtos():
-    if len(lista_produtos) >= 1:
-        for produto in lista_produtos:
-            printar_informacoes_produtos(produto)
+def listar_carros():
+    if len(lista_carros) >= 1:
+        for carro in lista_carros:
+            printar_informacoes_carros(carro)
         return
     
-    print('\nNão a produtos cadastrados!!')
+    print('\nNão a carros cadastrados!!')
 
 
-def buscar_produto(nome,codigo):
-    if len(lista_produtos) >= 1:
-        for produto in lista_produtos:
-            if nome == produto['nome'] or codigo == produto['codigo']:
-                printar_informacoes_produtos(produto)
+def buscar_carro(nome,codigo):
+    if len(lista_carros) >= 1:
+        for carro in lista_carros:
+            if nome == carro['nome'] or codigo == carro['codigo']:
+                printar_informacoes_carros(carro)
             else:
-                print('Não existe esse produto cadastrado! Tente novamente!!')
+                print('Não existe esse carro cadastrado! Tente novamente!!')
             return
         
-    print('\nNão a produtos cadastrados!!')
+    print('\nNão a carros cadastrados!!')
         
 
-def atualizar_produto(nome,codigo):
-    if len(lista_produtos) >= 1:
-        for produto in lista_produtos:
-            if nome == produto['nome'] or codigo == produto['codigo']:
-                produto_alterado = input('''
+def atualizar_carro(nome,codigo):
+    if len(lista_carros) >= 1:
+        for carro in lista_carros:
+            if nome == carro['nome'] or codigo == carro['codigo']:
+                carro_alterado = input('''
 1 - Nome
-2 - Categoria
+2 - marca
 3 - Quantidade
 4 - Preço
                                          
 Oque deseja alterar: ''')
                 
-                match produto_alterado:
+                match carro_alterado:
                     case '1':
-                        nome_novo = input('\nQual o novo produto: ')
-                        produto['nome'] = nome_novo
+                        nome_novo = input('\nQual o novo carro: ')
+                        carro['nome'] = nome_novo
                         return
 
                     case '2':
-                        categoria_nova = input('Informe o nome da nova categoria: ')
-                        produto['categoria'] = categoria_nova
+                        marca_nova = input('Informe o nome da nova marca: ')
+                        carro['marca'] = marca_nova
                         return
 
                     case '3':
                         quantidade_nova = int(input('Informe a nova quantidade: '))
-                        produto['quantidade'] = quantidade_nova
+                        carro['quantidade'] = quantidade_nova
                         return
 
                     case '4':
-                        preco_novo = float(input('Informe o novo preço do produto: '))
-                        produto['valor'] = preco_novo
+                        preco_novo = float(input('Informe o novo preço do carro: '))
+                        carro['valor'] = preco_novo
                         return
                     case _:
                         print('Opção invalida!!')
                 
-                print('\nProduto atualizado!!')
+                print('\ncarro atualizado!!')
                     
             else:
-                print('Não a produto cadastrado com esse nome: ')
+                print('Não a carro cadastrado com esse nome ou codigo!!')
                 return
 
-    print('\nNão a produtos cadastrados!!')
+    print('\nNão a carros cadastrados!!')
                     
 
-def remover_produto(nome,codigo):
-    if len(lista_produtos) >= 1:
-        for produto in lista_produtos:
-            if nome == produto['nome'] or codigo == produto['codigo']:
-                lista_produtos.remove(produto)
-                print('\nProduto removido!!')
+def remover_carro(nome,codigo):
+    if len(lista_carros) >= 1:
+        for carro in lista_carros:
+            if nome == carro['nome'] or codigo == carro['codigo']:
+                lista_carros.remove(carro)
+                print('\ncarro removido!!')
             else:
-                print('Não a produto cadastrado com esse nome!!')
+                print('Não a carro cadastrado com esse nome!!')
 
             return
             
-    print('\nNão a produtos cadastrados!!')
+    print('\nNão a carros cadastrados!!')
                 
 
 
 def relatorio_estoque():
-    global quantidade_total
-    global valor_total
-    if len(lista_produtos) >= 1:
-        for produto in lista_produtos:
-            quantidade_total += produto['quantidade']
-            valor_total += produto['valor']
-        print(f'Quantidade total de produtos: {quantidade_total}')
-        print(f'Valor total dos produtos: {valor_total}')
+    quantidade_total = 0
+    valor_total = 0
+    if len(lista_carros) >= 1:
+        for carro in lista_carros:
+            quantidade_total += carro['quantidade']
+            valor_total += carro['valor']
+        print(f'Quantidade total de carros: {quantidade_total}')
+        print(f'Valor total dos carros: {valor_total}')
         return
 
 
-    print('\nNão a produtos cadastrados!!')
+    print('\nNão a carros cadastrados!!')
         
 
 
